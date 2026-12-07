@@ -183,7 +183,7 @@ td.r, th.r { text-align: right; font-family: var(--f-data); font-variant-numeric
           <label class="row" for="desm_max">Área desmatada desde agosto de 2015 ≤ <span class="num" id="desm_maxv">5%</span></label>
           <input type="range" id="desm_max" min="0" max="30" step="1" value="5">
         </div>
-        <p class="src" id="desm_src">INPE, PRODES, polígonos anuais de desmatamento dos seis biomas, anos PRODES 2016 em diante (agosto de 2015 em diante). A área desmatada nesse período também deixa de contar como terreno disponível.</p>
+        <p class="src" id="desm_src">INPE, PRODES, polígonos anuais de desmatamento dos seis biomas, anos PRODES 2016 em diante; na Caatinga, na Mata Atlântica, no Pampa e no Pantanal a série não tem o ano de 2015, e o incremento de 2016 reúne dois anos. A área desmatada nesse período também deixa de contar como terreno disponível.</p>
       </div>
 
       <div class="cond">
@@ -302,7 +302,7 @@ td.r, th.r { text-align: right; font-family: var(--f-data); font-variant-numeric
           <p class="src">Fatores e parte hidrelétrica de Liang (2026).</p>
           <label for="cob" class="row">Energia vinda de corte renovável <span class="num" id="cobv">0%</span></label>
           <input type="range" id="cob" min="0" max="100" step="1" value="0">
-          <p class="src">No Nordeste, uma carga plana de 1.000 MW teria 71,7% da energia coberta por corte (medição deste estudo, 12 meses).</p>
+          <p class="src">Na Bahia ou em Sergipe, uma carga plana de 1.000 MW teria 49,3% da energia coberta pelo corte dos dois estados (medição deste estudo, 12 meses).</p>
           <label for="vida" class="row">Vida dos servidores (anos) <input type="number" id="vida" min="2" max="10" step="1" value="4"></label>
           <label for="ger_auto"><input type="checkbox" id="ger_auto" checked> De 10 a 15 geradores para cada 30 MW, cada um testado 100 h por ano</label>
           <label for="ger" class="row">Ou informe o número de geradores <input type="number" id="ger" min="0" max="5000" step="1" value="0"></label>
@@ -410,8 +410,8 @@ td.r, th.r { text-align: right; font-family: var(--f-data); font-variant-numeric
       if (s.rede) { if (barOk ? !barOk[i] : !D.rede[i]) f.push("rede"); }
       if (s.agua && !D.agua[i]) f.push("agua");
       if (s.sub && !((D.aquifero_rpe_ls_km2[i] ?? -1) >= s.subMin)) f.push("sub");
-      const prot = (D.share_pi_ti[i] || 0) + (D.share_tq[i] || 0), agua = D.share_agua[i] || 0, us = D.share_us[i] || 0, nat = D.share_nativa[i] || 0;
-      let excl = (s.prot ? prot : 0) + agua * (1 - Math.min(1, prot));
+      const prot = (D.share_pi_ti[i] || 0) + (D.share_tq[i] || 0), agua = D.share_agua_fora_prot[i] || 0, us = D.share_us[i] || 0, nat = D.share_nativa[i] || 0;
+      let excl = (s.prot ? prot : 0) + agua;   // água fora de PI/TI/TQ, medida (07/12/2026)
       if (s.prot && excl >= 0.5) f.push("prot");
       if (s.us) { if (us >= 0.5) f.push("us"); excl += us; }
       let frac = Math.max(0, 1 - excl);
